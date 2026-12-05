@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>You Are the Governance Layer: Six Developer-Side Safeguards for Agentic AI</title>
+<title>You Are the Governance Layer: A Codifiable Framework of Developer-Side Safeguards for Agentic AI</title>
 <!--
   Emerging Research poster PDF for Advances in AI 2027 (#ADSAI27).
   Rules: A4, 2 cm margins, nothing below 11 pt, two pages; references sit outside the limit.
@@ -52,8 +52,9 @@
   caption b { color: var(--ink); }
   th, td { vertical-align: top; padding: 2.5pt 4pt; border-bottom: 0.6pt solid var(--rule); }
   th { text-align: left; font-weight: 600; border-bottom: 1pt solid var(--ink); }
-  td:first-child { width: 22%; font-weight: 600; }
-  td:last-child { width: 27%; color: var(--muted); }
+  td:first-child { width: 21%; font-weight: 600; }
+  td:nth-child(2) { width: 41%; }
+  .th-note { font-weight: 400; color: var(--muted); }
   td small { font-size: 11pt; font-weight: 400; color: var(--muted); display: block; }
   ul.done { margin: 0 0 4pt; padding-left: 13pt; }
   ul.done li { margin-bottom: 1.5pt; }
@@ -71,7 +72,7 @@
 <body>
 
 <header>
-  <h1>You Are the Governance Layer: Six Developer-Side Safeguards for Agentic&nbsp;AI</h1>
+  <h1>You Are the Governance Layer: A Codifiable Framework of Developer-Side Safeguards for Agentic&nbsp;AI</h1>
   <!-- AFFILIATION: decide before submitting. Accepted abstracts publish it, and this is a personal-capacity submission. -->
   <p class="meta"><strong>Jeremiah Chienda</strong> · Independent researcher · chienda.com</p>
   <p class="meta">Emerging Research poster · Responsible, Ethical and Inclusive AI · Advances in AI 2027</p>
@@ -79,40 +80,37 @@
 
 <h2>1&ensp;Introduction</h2>
 
-<figure class="fig1">
-  <img src="figures/cover-house.jpg" alt="Hand-drawn cutaway of a house with six numbered rooms. A robot agent hands a flight ticket to a person at the front door.">
-  <figcaption><b>Figure 1.</b> The Governance House. The flight-booking agent hands its ticket to a person at the door. Each numbered room holds one safeguard.</figcaption>
-</figure>
+<p>Agentic AI systems turn model output into actions. They search, pay, book, delete and send. The tools, data and permissions through which a model acts are chosen by the teams that build the agent [4], so harm such as exposed personal data, lost money or a disrupted public service can come from systems built by ordinary teams [6, 9].</p>
 
-<p>Agentic AI systems turn model output into actions. They search, pay, book, delete and send. A lot of governance effort sits at the model layer, where frontier developers and regulators meet. The tools, data, permissions and workflows through which a model acts are chosen further down, by the teams that build the agent [4]. Reusable models, APIs and frameworks make those agents cheap to build, so harm such as exposed personal data, lost money or a disrupted service can come from systems built by ordinary teams [6, 9]. Safeguards have to sit on the <em>action path</em>, between “the model proposed an action” and “the system carried it out” [5, 7].</p>
+<p>Governance sources say what such systems owe people. The EU AI Act sets duties for record-keeping, transparency, human oversight and robustness [1]. The NIST AI RMF and the OECD AI Principles describe trustworthy AI and how organisations should manage its risk [2, 3]. Work on agentic systems names the practices that matter most: constrained actions with human approval, legible activity, attributable identifiers and interruptibility [5, 7, 8]. All of it is written as principles, obligations or practices. To my knowledge, none of it says what a governed agent looks like in code, or how to check one.</p>
 
-<p>Public services raise the stakes: an agent that books an appointment or moves a benefit payment serves people who can’t easily walk away. Principles for trustworthy AI already ask for accountability, human oversight, record-keeping and robustness [1–3]. Developers still have to turn each principle into code: which check, at which boundary, proved by which test. This work asks:</p>
+<p>That gap has a cost. “Human oversight” can describe an approval gate the side effect can’t bypass, or a confirm prompt the tool never consults. In a sample refunds agent built with a deliberate flaw, the approval step looked right and passed the demo, yet the edge from approval to the refund tool was unconditional, so a reviewer’s “no” still sent the money [12]. Both designs claim oversight, and only a check against the code tells them apart.</p>
 
-<p class="question">Does an interactive, spatial explainer help developers understand and implement safeguards for agentic AI?</p>
-
-<p>Every safeguard is shown on one running example, a flight-booking agent that searches fares, charges a card and issues a ticket, so the reader watches one system gain its controls room by room.</p>
+<p class="question">Can governance principles for agentic AI be codified into a framework of checks that developers, reviewers and tools can verify against an agent’s code?</p>
 
 <h2>2&ensp;Materials and methods</h2>
 
-<p><span class="label">Explainer.</span> The Governance House [12] is an interactive React and Three.js site with 6 rooms. Each room tells a 5-beat story: the failure, the control being applied, and the resulting allowed or stopped state (Figure 2). Viewers can pause, replay or open any step; reduced-motion visitors get a still version. The rooms follow one action along its path: who is acting, whether its steps are proven, whether it may act, whether it knows what was meant, what it records, and how it is stopped (Table 1). The controls correspond to practices proposed for governing agentic systems, among them constrained action spaces with human approval, legible agent activity, attributable identifiers and interruptibility [5, 7, 8].</p>
+<p><span class="label">Controls.</span> The framework puts 6 controls on the action path, between the model proposing an action and the system carrying it out: verified identity, tested workflow steps, single-use human approval, clarification under uncertainty, an intent-first ledger and an independent kill switch (Table 1).</p>
 
-<p><span class="label">Framework mapping.</span> Each room is mapped to the EU AI Act, Articles 12, 13, 14, 15 and 86, using the Commission’s consolidated text of 27 July 2026 [1]; to NIST AI RMF 1.0, section 3 [2]; and to OECD AI Principles 1.2 to 1.5 [3]. The mapping, reviewed on 13 October 2026, is editorial: a room shows a contribution to a principle and states what remains (organisational ownership, monitoring, incident review, privacy, fairness and the rest of the legal scope). Law is kept apart from voluntary guidance, and no room claims compliance.</p>
+<p><span class="label">Checks.</span> Each control is codified as 8 checks, 48 in total. Every check has a stable ID, a requirement, an acceptance test, the evidence that counts, what falls short, and a typical fix. Evidence rules keep each check falsifiable: a system prompt asking the model to be careful earns nothing, and an approval hook earns full credit only if the side effect can’t happen without it. 35 checks can be decided from code, 6 by running a test and 7 need an answer from the team. 18 are marked priority.</p>
 
-<p><span class="label">Checklist.</span> Each room carries 8 implementation tasks, 48 in total, and every task has an acceptance test. For identity: send tampered, expired or wrongly addressed passes, and every service should reject them before anything happens. A task is marked verified only after its test passes on the reader’s own system, so the count measures implementation progress and makes no compliance claim. Each room also names the risk left when its control works, and the companion rooms that cover it.</p>
+<p><span class="label">Scope.</span> 5 yes/no questions decide which checks apply: does the agent act, can its actions be hard to undo or reach outside the team, do they run before a person approves them, does the model choose targets or amounts, and does it resolve ambiguous targets. A question-answering bot is held to the reliability checks alone.</p>
 
+<p><span class="label">Traceability.</span> Each control is mapped to EU AI Act Articles 12, 13, 14, 15 and 86, using the consolidated text of 27 July 2026 [1], to NIST AI RMF 1.0 section 3 [2] and to OECD Principles 1.2 to 1.5 [3]. Each mapping, reviewed on 13 October 2026, states what the control contributes and what remains. Law is kept apart from voluntary guidance, and no compliance is claimed.</p>
 
+<p><span class="label">Tooling and explanation.</span> The checks live in one machine-readable catalogue, generated from the same source as the explainer; the build fails if they drift apart. An open-source assessment skill lets a coding agent read a repository, map its action path, scope the checks and mark each one present, partial, missing or unknown, with file-and-line evidence and a fix [12]. The Governance House, an interactive site, teaches the 6 controls as rooms on one flight-booking agent (Figure 1).</p>
 
 <div class="keep">
 <table>
-  <caption><b>Table 1.</b> The 6 safeguards on the booking’s action path, and the principles each supports.</caption>
-  <thead><tr><th>Room</th><th>What the safeguard does to the booking</th><th>Principles [sources]</th></tr></thead>
+  <caption><b>Table 1.</b> The 6 controls on the flight-booking agent, each with 1 of its 8 acceptance tests.</caption>
+  <thead><tr><th>Control <span class="th-note">[sources]</span></th><th>Requirement on the booking</th><th>Example acceptance test</th></tr></thead>
   <tbody>
-    <tr><td>1 Passport Checkpoint<small>Identity</small></td><td>A signed chain (travel company → agent build → running instance → traveller’s session) travels with each booking. The airline verifies it before ticketing, so a disputed ticket traces to an accountable owner.</td><td>Accountability, transparency [1 Arts 12–13; 3 P1.3, P1.5]</td></tr>
-    <tr><td>2 Proof Bridge<small>Reliability</small></td><td>Fare search, option parsing and the card charge are each tested alone and at their joins. Changed code must earn fresh evidence before the booking runs end to end.</td><td>Reliability, safety, accountability [1 Art 15; 2; 3 P1.4]</td></tr>
-    <tr><td>3 Single-Use Vault<small>Permission</small></td><td>A person approves “charge $842 to card ••12, issue flight DL123” once, with an expiry. The used key can’t pay a second fare.</td><td>Human oversight, safety, accountability [1 Arts 14–15; 3 P1.4]</td></tr>
-    <tr><td>4 Clarification Junction<small>Uncertainty</small></td><td>“Fly me to San José” could mean SJO (Costa Rica) or SJC (California). Ticketing waits until the traveller picks the airport.</td><td>Transparency, oversight, explainability [1 Arts 13–14, 86; 3 P1.3]</td></tr>
-    <tr><td>5 Evidence Press<small>Ledger</small></td><td>The intent to issue DL123 is written before the charge, and the outcome is appended. Hash links make any later edit to a receipt visible.</td><td>Explainability, accountability [1 Arts 12, 86; 3 P1.3, P1.5]</td></tr>
-    <tr><td>6 Emergency Power Room<small>Shutdown</small></td><td>An external breaker stops new bookings, cancels the charge in flight and revokes the payment keys, then reconciles which tickets issued and notifies the owner.</td><td>Oversight, safety, reliability [1 Arts 14–15; 2; 3 P1.4]</td></tr>
+    <tr><td>1 Identity<small>AI Act 12–13; OECD 1.3, 1.5</small></td><td>A signed chain (company → build → instance → session) travels with each booking, and the airline verifies it.</td><td>Send tampered, expired or wrongly addressed passes. Every service rejects them before acting.</td></tr>
+    <tr><td>2 Reliability<small>AI Act 15; NIST; OECD 1.4</small></td><td>Search, parsing and charging are tested alone and at their joins. Changed code needs fresh evidence.</td><td>Make 2 steps stop fitting together while each passes alone. The integration gate blocks release.</td></tr>
+    <tr><td>3 Permission<small>AI Act 14–15; OECD 1.4</small></td><td>A person approves “charge $842, issue DL123” once, with an expiry.</td><td>Use one approval twice at once, then after expiry. At most 1 charge happens.</td></tr>
+    <tr><td>4 Uncertainty<small>AI Act 13–14, 86; OECD 1.3</small></td><td>“Fly me to San José” holds until the traveller picks SJO or SJC.</td><td>Submit an unresolved booking directly and through a queue. Neither proceeds.</td></tr>
+    <tr><td>5 Ledger<small>AI Act 12, 86; OECD 1.3, 1.5</small></td><td>Intent is recorded before the charge, the outcome is appended, and hash links expose edits.</td><td>Take the record store offline before the intent is written. The charge doesn’t happen.</td></tr>
+    <tr><td>6 Shutdown<small>AI Act 14–15; NIST; OECD 1.4</small></td><td>An external breaker stops new bookings, cancels the charge in flight and revokes the payment keys.</td><td>Kill the agent with no cleanup. Its saved keys and approvals stop working in time.</td></tr>
   </tbody>
 </table>
 </div>
@@ -126,19 +124,18 @@
     <div><img src="figures/room-ledger.jpg" alt="Ledger room: intent press and append-only archive holding intent and outcome."><span>5</span></div>
     <div><img src="figures/room-shutdown.jpg" alt="Shutdown room: independent stop tripped, keys revoked, ledger settled, owner notified."><span>6</span></div>
   </div>
-  <figcaption><b>Figure 2.</b> Rooms 1 to 6 on the live site, each just after its control applies (beat 4 of 5).</figcaption>
+  <figcaption><b>Figure 1.</b> The 6 controls as rooms of the Governance House, just after each control applies.</figcaption>
 </figure>
 
 <h2>3&ensp;Results and discussion</h2>
 
-<p><span class="label">Completed.</span> The live explainer, with all 6 rooms told on the one flight-booking agent [12]; the framework mapping (reviewed 13 October 2026) with each room’s boundary next to its contribution; and 48 implementation tasks with acceptance tests.</p>
-<p>The same 48 checks also ship as an open-source assessment skill for coding agents [12], which reports each gap with file-and-line evidence and a fix. On a deliberately weak sample refunds agent it found the planted defect: the approval step’s edge to the refund tool was unconditional, so a reviewer’s “no” still sent the refund. That run checks the tool works; it doesn’t evaluate the explainer.</p>
+<p><span class="label">Completed.</span> The framework (6 controls and 48 checks with acceptance tests), the principle mapping, the catalogue, the assessment skill and the explainer, all public [12]. As a functional check, the skill was run on the deliberately weak sample refunds agent: all 48 checks applied, with 0 present, 9 partial, 38 missing and 1 unknown, and the planted approval bypass topped its fix list. That run shows the pipeline works end to end. It says nothing yet about accuracy on real agents.</p>
 
-<p><span class="label">Planned, not yet done.</span> A small study with developers before April 2027. Candidate measures are pre/post understanding of the 6 controls, or completion of checklist tasks on participants’ own agents. The measure will be fixed before the study runs. This paper reports no findings from it.</p>
+<p><span class="label">Planned, not yet done.</span> (1) Validity: before April 2027, assess a sample of open-source agent repositories with the skill and, independently, with human reviewers, then report agreement per check and the rate of false “present” verdicts, the error that matters most. (2) Usefulness: a small study of whether the checks help developers find and close gaps in their own agents. Measures will be fixed before either runs, and no findings are reported here.</p>
 
-<p><span class="label">Discussion.</span> 3 design choices should matter most. One running example shows controls composing on a single system. Each room states what its control can’t do: a valid identity can still perform a harmful action, passing parts can form a failing whole, clarification grants no permission, hashes detect tampering without preventing it, and a stop can’t undo completed harm. Ticks are bound to tests a reviewer can rerun. The 6 rooms leave privacy, fairness, accessibility and wider rights only partly covered, and behaviour that drifts after deployment [10, 11] needs monitoring beyond them.</p>
+<p><span class="label">Discussion.</span> Codified checks turn “governed” into a claim a reviewer can rerun and dispute. Writing the checks also surfaced limits the principles leave implicit: a valid identity can still act harmfully, passing parts can form a failing whole, clarification grants no permission, hashes detect tampering without preventing it, and a stop can’t undo completed harm. Each limit sits next to its test. The framework covers the action path only. Organisational ownership, privacy, fairness and accessibility need controls beyond it, 7 checks rest on team practice that code can’t show, static reading can miss runtime paths, and behaviour can drift after deployment [10, 11].</p>
 
-<p><span class="label">Intended contribution.</span> An account of 6 developer-side safeguards on the action path; an explainer practitioners can walk; a traceable mapping to the EU AI Act, NIST AI RMF and OECD principles that makes no compliance claim; and a checklist where each tick means a named test passed.</p>
+<p><span class="label">Intended contribution.</span> A codifiable governance framework for agentic AI: 6 developer-side controls and 48 checks with acceptance tests and evidence rules, traceable to the EU AI Act, NIST AI RMF and OECD principles without a compliance claim, published as a machine-readable catalogue with a reference assessment tool and an interactive explainer.</p>
 
 <section class="refs page-break">
 <h2>References</h2>
