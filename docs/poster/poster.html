@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>You Are the Governance Layer: Six Developer-Side Safeguards for Agentic AI</title>
+<!--
+  Emerging Research poster PDF for Advances in AI 2027 (#ADSAI27).
+  Rules: A4, 2 cm margins, nothing below 11 pt, two pages; references sit outside the limit.
+  Build: ./build.sh  (headless Chrome print to PDF, then a page and font check)
+-->
+<style>
+  @page { size: A4; margin: 2cm; }
+  :root { --ink: #1b1d1f; --muted: #4a4f55; --rule: #c9ccd0; --wash: #f2f3f1; }
+  * { box-sizing: border-box; }
+  html { font-size: 11pt; }
+  body {
+    margin: 0; color: var(--ink);
+    font-family: "Charter", "Georgia", serif;
+    font-size: 11pt; line-height: 1.2;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    hyphens: auto; text-align: justify;
+  }
+  h1, h2, h3, .meta, figcaption, table, .label {
+    font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    text-align: left; hyphens: manual;
+  }
+  h1 { font-size: 17pt; line-height: 1.12; margin: 0 0 4pt; font-weight: 700; letter-spacing: -0.01em; }
+  .meta { font-size: 11pt; color: var(--muted); margin: 0 0 1pt; }
+  .meta strong { color: var(--ink); font-weight: 600; }
+  header { border-bottom: 1.2pt solid var(--ink); padding-bottom: 5pt; margin-bottom: 7pt; }
+  h2 { font-size: 12pt; margin: 6pt 0 2pt; font-weight: 700; }
+  p { margin: 0 0 4pt; }
+  .question {
+    border-left: 2.5pt solid var(--ink); background: var(--wash);
+    padding: 4pt 7pt; margin: 5pt 0 5pt; font-style: italic; text-align: left;
+  }
+  figure { margin: 0; }
+  figcaption { font-size: 11pt; line-height: 1.2; color: var(--muted); margin-top: 3pt; }
+  figcaption b { color: var(--ink); }
+  .fig1 { float: right; width: 41%; margin: 2pt 0 3pt 10pt; }
+  .fig1 img { width: 100%; display: block; border-radius: 2pt; }
+  .fig2 { margin-top: 5pt; }
+  .fig2 .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2pt; }
+  .fig2 .grid div { position: relative; }
+  .fig2 img { width: 100%; display: block; border-radius: 2pt; }
+  .fig2 .grid span {
+    position: absolute; left: 4pt; top: 3pt; color: #fff; font-family: "Avenir Next", Arial, sans-serif;
+    font-size: 11pt; font-weight: 600; text-shadow: 0 0 3pt #000;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 11pt; line-height: 1.18; margin: 2pt 0 2pt; }
+  caption { caption-side: top; text-align: left; font-size: 11pt; color: var(--muted); padding-bottom: 3pt; }
+  caption b { color: var(--ink); }
+  th, td { vertical-align: top; padding: 2.5pt 4pt; border-bottom: 0.6pt solid var(--rule); }
+  th { text-align: left; font-weight: 600; border-bottom: 1pt solid var(--ink); }
+  td:first-child { width: 22%; font-weight: 600; }
+  td:last-child { width: 27%; color: var(--muted); }
+  td small { font-size: 11pt; font-weight: 400; color: var(--muted); display: block; }
+  ul.done { margin: 0 0 4pt; padding-left: 13pt; }
+  ul.done li { margin-bottom: 1.5pt; }
+  .label { font-weight: 700; }
+  .page-break { break-before: page; }
+  .keep { break-inside: avoid; }
+  .refs h2 { margin-top: 0; }
+  .refs { hyphens: manual; }
+  .refs ol { margin: 0; padding-left: 19pt; text-align: left; }
+  .refs li { margin-bottom: 4pt; }
+  .refs a, a { color: inherit; text-decoration: none; }
+  .url { word-break: break-all; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>You Are the Governance Layer: Six Developer-Side Safeguards for Agentic&nbsp;AI</h1>
+  <!-- AFFILIATION: decide before submitting. Accepted abstracts publish it, and this is a personal-capacity submission. -->
+  <p class="meta"><strong>Jeremiah Chienda</strong> · Independent researcher · chienda.com</p>
+  <p class="meta">Emerging Research poster · Responsible, Ethical and Inclusive AI · Advances in AI 2027</p>
+</header>
+
+<h2>1&ensp;Introduction</h2>
+
+<figure class="fig1">
+  <img src="figures/cover-house.jpg" alt="Hand-drawn cutaway of a house with six numbered rooms. A robot agent hands a flight ticket to a person at the front door.">
+  <figcaption><b>Figure 1.</b> The Governance House. The flight-booking agent hands its ticket to a person at the door. Each numbered room holds one safeguard.</figcaption>
+</figure>
+
+<p>Agentic AI systems turn model output into actions. They search, pay, book, delete and send. A lot of governance effort sits at the model layer, where frontier developers and regulators meet. The tools, data, permissions and workflows through which a model acts are chosen further down, by the teams that build the agent [4]. Reusable models, APIs and frameworks make those agents cheap to build, so harm such as exposed personal data, lost money or a disrupted service can come from systems built by ordinary teams [6, 9]. Safeguards have to sit on the <em>action path</em>, between “the model proposed an action” and “the system carried it out” [5, 7].</p>
+
+<p>Public services raise the stakes: an agent that books an appointment or moves a benefit payment serves people who can’t easily walk away. Principles for trustworthy AI already ask for accountability, human oversight, record-keeping and robustness [1–3]. Developers still have to turn each principle into code: which check, at which boundary, proved by which test. This work asks:</p>
+
+<p class="question">Does an interactive, spatial explainer help developers understand and implement safeguards for agentic AI?</p>
+
+<p>Every safeguard is shown on one running example, a flight-booking agent that searches fares, charges a card and issues a ticket, so the reader watches one system gain its controls room by room.</p>
+
+<h2>2&ensp;Materials and methods</h2>
+
+<p><span class="label">Explainer.</span> The Governance House [12] is an interactive React and Three.js site with 6 rooms. Each room tells a 5-beat story: the failure, the control being applied, and the resulting allowed or stopped state (Figure 2). Viewers can pause, replay or open any step; reduced-motion visitors get a still version. The rooms follow one action along its path: who is acting, whether its steps are proven, whether it may act, whether it knows what was meant, what it records, and how it is stopped (Table 1). The controls correspond to practices proposed for governing agentic systems, among them constrained action spaces with human approval, legible agent activity, attributable identifiers and interruptibility [5, 7, 8].</p>
+
+<p><span class="label">Framework mapping.</span> Each room is mapped to the EU AI Act, Articles 12, 13, 14, 15 and 86, using the Commission’s consolidated text of 27 July 2026 [1]; to NIST AI RMF 1.0, section 3 [2]; and to OECD AI Principles 1.2 to 1.5 [3]. The mapping, reviewed on 13 October 2026, is editorial: a room shows a contribution to a principle and states what remains (organisational ownership, monitoring, incident review, privacy, fairness and the rest of the legal scope). Law is kept apart from voluntary guidance, and no room claims compliance.</p>
+
+<p><span class="label">Checklist.</span> Each room carries 8 implementation tasks, 48 in total, and every task has an acceptance test. For identity: send tampered, expired or wrongly addressed passes, and every service should reject them before anything happens. A task is marked verified only after its test passes on the reader’s own system, so the count measures implementation progress and makes no compliance claim. Each room also names the risk left when its control works, and the companion rooms that cover it.</p>
+
+
+
+<div class="keep">
+<table>
+  <caption><b>Table 1.</b> The 6 safeguards on the booking’s action path, and the principles each supports.</caption>
+  <thead><tr><th>Room</th><th>What the safeguard does to the booking</th><th>Principles [sources]</th></tr></thead>
+  <tbody>
+    <tr><td>1 Passport Checkpoint<small>Identity</small></td><td>A signed chain (travel company → agent build → running instance → traveller’s session) travels with each booking. The airline verifies it before ticketing, so a disputed ticket traces to an accountable owner.</td><td>Accountability, transparency [1 Arts 12–13; 3 P1.3, P1.5]</td></tr>
+    <tr><td>2 Proof Bridge<small>Reliability</small></td><td>Fare search, option parsing and the card charge are each tested alone and at their joins. Changed code must earn fresh evidence before the booking runs end to end.</td><td>Reliability, safety, accountability [1 Art 15; 2; 3 P1.4]</td></tr>
+    <tr><td>3 Single-Use Vault<small>Permission</small></td><td>A person approves “charge $842 to card ••12, issue flight DL123” once, with an expiry. The used key can’t pay a second fare.</td><td>Human oversight, safety, accountability [1 Arts 14–15; 3 P1.4]</td></tr>
+    <tr><td>4 Clarification Junction<small>Uncertainty</small></td><td>“Fly me to San José” could mean SJO (Costa Rica) or SJC (California). Ticketing waits until the traveller picks the airport.</td><td>Transparency, oversight, explainability [1 Arts 13–14, 86; 3 P1.3]</td></tr>
+    <tr><td>5 Evidence Press<small>Ledger</small></td><td>The intent to issue DL123 is written before the charge, and the outcome is appended. Hash links make any later edit to a receipt visible.</td><td>Explainability, accountability [1 Arts 12, 86; 3 P1.3, P1.5]</td></tr>
+    <tr><td>6 Emergency Power Room<small>Shutdown</small></td><td>An external breaker stops new bookings, cancels the charge in flight and revokes the payment keys, then reconciles which tickets issued and notifies the owner.</td><td>Oversight, safety, reliability [1 Arts 14–15; 2; 3 P1.4]</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure class="fig2">
+  <div class="grid">
+    <div><img src="figures/room-identity.jpg" alt="Identity room: a booking parcel with four stamps passes a verified gate."><span>1</span></div>
+    <div><img src="figures/room-reliability.jpg" alt="Reliability room: three bridge spans, each marked pass, with interfaces checked."><span>2</span></div>
+    <div><img src="figures/room-permission.jpg" alt="Permission room: an open search lane beside a vault approved once, key consumed."><span>3</span></div>
+    <div><img src="figures/room-uncertainty.jpg" alt="Uncertainty room: a train at a junction routed to SJO Costa Rica, SJC California closed."><span>4</span></div>
+    <div><img src="figures/room-ledger.jpg" alt="Ledger room: intent press and append-only archive holding intent and outcome."><span>5</span></div>
+    <div><img src="figures/room-shutdown.jpg" alt="Shutdown room: independent stop tripped, keys revoked, ledger settled, owner notified."><span>6</span></div>
+  </div>
+  <figcaption><b>Figure 2.</b> Rooms 1 to 6 on the live site, each just after its control applies (beat 4 of 5).</figcaption>
+</figure>
+
+<h2>3&ensp;Results and discussion</h2>
+
+<p><span class="label">Completed.</span> The live explainer, with all 6 rooms told on the one flight-booking agent [12]; the framework mapping (reviewed 13 October 2026) with each room’s boundary next to its contribution; and 48 implementation tasks with acceptance tests.</p>
+<p>The same 48 checks also ship as an open-source assessment skill for coding agents [12], which reports each gap with file-and-line evidence and a fix. On a deliberately weak sample refunds agent it found the planted defect: the approval step’s edge to the refund tool was unconditional, so a reviewer’s “no” still sent the refund. That run checks the tool works; it doesn’t evaluate the explainer.</p>
+
+<p><span class="label">Planned, not yet done.</span> A small study with developers before April 2027. Candidate measures are pre/post understanding of the 6 controls, or completion of checklist tasks on participants’ own agents. The measure will be fixed before the study runs. This paper reports no findings from it.</p>
+
+<p><span class="label">Discussion.</span> 3 design choices should matter most. One running example shows controls composing on a single system. Each room states what its control can’t do: a valid identity can still perform a harmful action, passing parts can form a failing whole, clarification grants no permission, hashes detect tampering without preventing it, and a stop can’t undo completed harm. Ticks are bound to tests a reviewer can rerun. The 6 rooms leave privacy, fairness, accessibility and wider rights only partly covered, and behaviour that drifts after deployment [10, 11] needs monitoring beyond them.</p>
+
+<p><span class="label">Intended contribution.</span> An account of 6 developer-side safeguards on the action path; an explainer practitioners can walk; a traceable mapping to the EU AI Act, NIST AI RMF and OECD principles that makes no compliance claim; and a checklist where each tick means a named test passed.</p>
+
+<section class="refs page-break">
+<h2>References</h2>
+<ol>
+  <li>European Parliament and Council of the European Union. Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). <i>Official Journal of the European Union</i>, L series, 12 July 2024. Articles 12 (record-keeping), 13 (transparency and provision of information to deployers), 14 (human oversight), 15 (accuracy, robustness and cybersecurity) and 86 (right to explanation of individual decision-making), read in the European Commission’s AI Act Explorer, consolidated text dated 27 July 2026. <span class="url">https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12</span> (and article-13, -14, -15, -86). Accessed 13 October 2026.</li>
+  <li>Tabassi, E. (2023). <i>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</i>. NIST AI 100-1. National Institute of Standards and Technology. doi:10.6028/NIST.AI.100-1. Section 3, AI risks and trustworthiness: <span class="url">https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/</span></li>
+  <li>OECD (2019, amended 2024). <i>Recommendation of the Council on Artificial Intelligence</i>. OECD/LEGAL/0449. Principles 1.2 (human rights and democratic values, including fairness and privacy), 1.3 (transparency and explainability), 1.4 (robustness, security and safety) and 1.5 (accountability). <span class="url">https://oecd.ai/en/ai-principles</span></li>
+  <li>OECD (2026). <i>Agentic AI in organisations</i>. OECD Artificial Intelligence Papers. OECD Publishing, Paris. doi:10.1787/1257a26f-en</li>
+  <li>Shavit, Y., Agarwal, S., Brundage, M., Adler, S., O’Keefe, C., Campbell, R., et al. (2023). <i>Practices for Governing Agentic AI Systems</i>. OpenAI white paper. <span class="url">https://cdn.openai.com/papers/practices-for-governing-agentic-ai-systems.pdf</span></li>
+  <li>Chan, A., Salganik, R., Markelius, A., Pang, C., Rajkumar, N., Krasheninnikov, D., et al. (2023). Harms from increasingly agentic algorithmic systems. In <i>Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’23)</i>, 651–666. doi:10.1145/3593013.3594033</li>
+  <li>Chan, A., Ezell, C., Kaufmann, M., Wei, K., Hammond, L., Bradley, H., et al. (2024). Visibility into AI agents. In <i>Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (FAccT ’24)</i>, 958–973. doi:10.1145/3630106.3658948</li>
+  <li>Chan, A., Kolt, N., Wills, P., Anwar, U., Schroeder de Witt, C., Rajkumar, N., et al. (2024). IDs for AI systems. arXiv:2406.12137</li>
+  <li>Kolt, N. (2025). Governing AI agents. arXiv:2501.07913</li>
+  <li>Chen, L., Zaharia, M., &amp; Zou, J. (2023). How is ChatGPT’s behavior changing over time? arXiv:2307.09009</li>
+  <li>Baker, B., Huizinga, J., Gao, L., Dou, Z., Guan, M. Y., Madry, A., et al. (2025). Monitoring reasoning models for misbehavior and the risks of promoting obfuscation. arXiv:2503.11926</li>
+  <li>Chienda, J. (2026). <i>The Governance House</i> [interactive explainer] and <i>agent-governance-scorecard</i> [software]. <span class="url">https://ai-governance.chienda.com/</span>; source: <span class="url">https://github.com/liwoo/agentic-governance-skills</span></li>
+</ol>
+</section>
+
+</body>
+</html>
