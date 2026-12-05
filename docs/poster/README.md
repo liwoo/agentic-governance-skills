@@ -28,13 +28,13 @@ The cover still was cropped to the house illustration so the site's footer (name
 
 ## OpenReview fields
 
-**Title:** You Are the Governance Layer: Six Developer-Side Safeguards for Agentic AI
+**Title:** You Are the Governance Layer: A Codifiable Framework of Developer-Side Safeguards for Agentic AI
 
 **Abstract:**
 
-> Agentic AI systems turn model output into actions: they search, pay, book and delete. The tools, data and permissions through which a model acts are chosen by the developers who build the agent, so safeguards have to sit on the action path between a proposed action and its execution. Principles for trustworthy AI ask for accountability, human oversight, record-keeping and robustness, but developers still have to turn each one into a check, a boundary and a test. This work asks whether an interactive, spatial explainer helps developers understand and implement agentic-AI safeguards. The Governance House is a 6-room interactive explainer in which one flight-booking agent gains, in turn, verified identity, tested workflow steps, single-use human approval, clarification before ambiguous actions, an intent-first tamper-evident ledger, and an independent kill switch. Each room is mapped to the EU AI Act, the NIST AI RMF and the OECD AI Principles, stating what the control contributes and what it leaves undone, and carries 8 implementation tasks with acceptance tests (48 in total). The explainer, mapping and checklist are complete and public. A small evaluation with developers is planned before April 2027.
+> Agentic AI systems turn model output into actions: they search, pay, book and delete. The EU AI Act, the NIST AI RMF and the OECD AI Principles say what such systems owe people, and work on agentic AI names the practices that matter, but none says what a governed agent looks like in code or how to check one. A sample refunds agent shows the cost: its approval step passed the demo, yet a reviewer's "no" still sent the money. This work asks whether governance principles for agentic AI can be codified into checks that developers, reviewers and tools can verify against an agent's code. The framework puts 6 controls on the action path (verified identity, tested workflow steps, single-use human approval, clarification under uncertainty, an intent-first ledger and an independent kill switch) and codifies them as 48 checks, each with an acceptance test and evidence rules. 5 profile questions decide which checks apply, and each control is traced to the three frameworks without a compliance claim. The framework, a machine-readable catalogue, an open-source assessment tool and an interactive explainer are complete and public. Planned work tests validity, by comparing the tool's verdicts with human reviewers on open-source agents, and usefulness, with developers.
 
-**Keywords:** agentic AI, AI governance, human oversight, accountability, responsible AI, developer tools
+**Keywords:** agentic AI, AI governance, compliance engineering, human oversight, accountability, responsible AI
 
 ## Where the references came from
 

@@ -45,7 +45,7 @@ The physical A0 poster is prepared after acceptance. The 10 December deliverable
 
 ## Working title and argument
 
-**Working title:** "You Are the Governance Layer: Six Developer-Side Safeguards for Agentic AI".
+**Working title:** "You Are the Governance Layer: A Codifiable Framework of Developer-Side Safeguards for Agentic AI". Changed on 5 December from "Six Developer-Side Safeguards" when the research question moved from the explainer to the framework (see Research framing).
 
 **Core argument:** Developers choose the tools, data, permissions, and workflows through which models act. Harm — exposing private data, losing people's money, disrupting services — can come from systems built by ordinary teams. Safeguards have to sit on the action path.
 
@@ -100,24 +100,28 @@ The separate [agent-governance-scorecard](../skills/agent-governance-scorecard/S
 
 The Emerging Research track wants a question, an approach, progress, and a contribution, with planned work distinguished from completed work. Final results are not required.
 
-**Candidate question.** Does an interactive, spatial explainer help developers understand and implement agentic-AI safeguards?
+**Question.** Can governance principles for agentic AI be codified into a framework of checks that developers, reviewers and tools can verify against an agent's code?
 
-**Approach (completed design, described as such).** Design of the six-room explainer, grounded in the EU AI Act, NIST AI RMF, and OECD material above. One flight-booking agent carries every safeguard. The design separates the control a room demonstrates from the obligations it does not discharge.
+**Why this question.** The EU AI Act, NIST AI RMF and OECD principles say what agents owe people, and the agentic-AI governance literature names the practices. None of it says what a governed agent looks like in code, or how to check one. The sample refunds agent shows the cost: an approval step that looks right and passes the demo, while a reviewer's "no" still sends the money. The explainer is how the framework is taught. The framework is the contribution. (The first draft asked whether the spatial explainer helps developers; that is now the second planned study.)
+
+**Approach (completed, described as such).** 6 controls on the action path, codified as 48 checks. Each check has a stable ID, a requirement, an acceptance test, evidence rules (what counts and what falls short) and a typical fix. 35 can be decided from code, 6 by running a test and 7 need an answer from the team; 18 are priority. 5 yes/no profile questions decide which checks apply. Each control is mapped to the EU AI Act, NIST AI RMF and OECD principles with its contribution and what remains, and no compliance is claimed.
 
 **Progress (completed).**
 
-- The live site: [ai-governance.chienda.com](https://ai-governance.chienda.com/), source under [`sites/governance-house`](../sites/governance-house).
-- The six rooms, the governance mapping (reviewed 13 October 2026), and the checklist with acceptance tests.
+- The framework as a machine-readable catalogue ([`catalog.json`](../skills/agent-governance-scorecard/references/catalog.json)), generated from the site's data so the two can't drift.
+- The [assessment skill](../skills/agent-governance-scorecard/SKILL.md), run end to end on the deliberately weak Northstar sample: 0 present, 9 partial, 38 missing, 1 unknown, with the planted approval bypass first on the fix list. A functional check only.
+- The governance mapping (reviewed 13 October 2026).
+- The live explainer: [ai-governance.chienda.com](https://ai-governance.chienda.com/), source under [`sites/governance-house`](../sites/governance-house).
 
-**Planned (not yet done).** A small evaluation with developers before April 2027. Candidate measures: pre/post understanding, or completion of the checklist. Agree the measure before running it. The 10 December PDF reports this as intended work. It does not report findings.
+**Planned (not yet done).** (1) Validity: assess a sample of open-source agent repositories with the skill and, independently, with human reviewers; report agreement per check and the false "present" rate. (2) Usefulness: a small developer study on whether the checks help teams find and close gaps. Fix the measures before running either. The 10 December PDF reports both as intended work, with no findings.
 
-**Intended contribution.** A concrete account of six developer-side safeguards on the action path, with an interactive explanation practitioners can walk, a traceable mapping to the three frameworks, and a checklist whose ticks mean a named acceptance test passed.
+**Intended contribution.** A codifiable governance framework for agentic AI: 6 developer-side controls and 48 checks with acceptance tests and evidence rules, traceable to the three frameworks without a compliance claim, published as a machine-readable catalogue with a reference assessment tool and an interactive explainer.
 
 Suggested PDF shape, inside the two pages:
 
-1. **Introduction** — question, the ordinary-team harm argument, the flight-booking agent.
-2. **Materials and methods** — the six-room design and the three source frameworks. One line on what the mapping refuses to claim.
-3. **Results and discussion** — the six safeguards, the live site and checklist as progress, the developer evaluation as planned work, the contribution.
+1. **Introduction**: the ordinary-team harm argument, the principle-to-code gap, the refunds-agent example, the question.
+2. **Materials and methods**: controls, checks and evidence rules, scope, traceability, the catalogue, tool and explainer.
+3. **Results and discussion**: what's built, the planned validity and usefulness studies, limits, the contribution.
 
 References start after page 2.
 
