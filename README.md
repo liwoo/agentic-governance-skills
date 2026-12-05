@@ -114,6 +114,8 @@ The skill is as careful as the coding agent running it. The report records which
 | `examples/northstar-refunds/` | The sample agent and its report |
 | `governance-skills/` | Long-form implementation guides and the [roadmap](governance-skills/PLAN.md) |
 | `PRESENTATION-SCRIPT.md` | The talk track |
+| `docs/advances-in-ai-2027-poster.md` | [Advances in AI Conference 2027](docs/advances-in-ai-2027-poster.md) Emerging Research poster plan |
+| `docs/poster/` | The poster's two-page submission PDF, its HTML source and figures |
 
 ## Contributing
 
